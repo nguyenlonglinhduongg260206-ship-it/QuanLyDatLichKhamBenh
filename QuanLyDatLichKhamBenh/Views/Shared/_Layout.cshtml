@@ -1,0 +1,213 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var fullName = Context.Session.GetString("FullName");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - MEDICARE</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QuanLyDatLichKhamBenh.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- THANH MENU -->
+    <header>
+        <nav class="navbar navbar-expand-lg medicare-navbar">
+            <div class="container">
+
+                <a class="navbar-brand medicare-logo"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="logo-icon">✚</span>
+
+                    <span>
+                        MEDI<span class="logo-highlight">CARE</span>
+                        <small>CHĂM SÓC SỨC KHỎE</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#medicareMenu"
+                        aria-controls="medicareMenu"
+                        aria-expanded="false"
+                        aria-label="Mở menu">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="medicareMenu">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="gioithieu">
+                                Giới thiệu
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="dichvu">
+                                Dịch vụ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="lienhe">
+                                Liên hệ
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <div class="medicare-nav-buttons d-flex align-items-center gap-2">
+
+                        @if (!string.IsNullOrEmpty(fullName))
+                        {
+                            <a class="me-2 text-decoration-none"
+                               asp-controller="Profile"
+                               asp-action="Index">
+                                Xin chào, <strong>@fullName</strong>
+                            </a>
+
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="d-inline">
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm">
+                                    Đăng xuất
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn-login"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                Đăng nhập
+                            </a>
+
+                            <a class="btn-register"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Đăng ký
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- NOI DUNG CAC TRANG -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+
+    <!-- CHAN TRANG -->
+    <footer class="medicare-footer">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-md-5">
+
+                    <h3 class="footer-logo">
+                        ✚ MEDICARE
+                    </h3>
+
+                    <p>
+                        Đồng hành cùng sức khỏe của bạn.
+                        MEDICARE mang đến dịch vụ chăm sóc sức khỏe
+                        tận tâm và tiện lợi.
+                    </p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Liên kết</h5>
+
+                    <a asp-controller="Home" asp-action="Index">
+                        Trang chủ
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="dichvu">
+                        Dịch vụ
+                    </a>
+
+                    @if (string.IsNullOrEmpty(fullName))
+                    {
+                        <a asp-controller="Account" asp-action="Login">
+                            Đăng nhập
+                        </a>
+                    }
+
+                </div>
+
+                <div class="col-md-4" id="lienhe">
+
+                    <h5>Thông tin liên hệ</h5>
+
+                    <p>📍 Địa chỉ: Phòng khám MEDICARE</p>
+                    <p>☎ Điện thoại: 0123 456 789</p>
+                    <p>✉ Email: medicare@gmail.com</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 MEDICARE. Website đặt lịch và quản lý hồ sơ khám bệnh.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- CAC THU VIEN -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

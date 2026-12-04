@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="register-heading">
+            <div class="register-icon">✚</div>
+            <h2>Chào mừng trở lại!</h2>
+            <p>Đăng nhập vào tài khoản MEDICARE của bạn.</p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+
+            <div class="register-form-group">
+                <label for="email">Email</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Nhập email của bạn"
+                       required />
+            </div>
+
+            <div class="register-form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Nhập mật khẩu"
+                       required />
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <button type="submit" class="register-submit">
+                ĐĂNG NHẬP
+            </button>
+
+        </form>
+
+        <div class="register-login">
+            Chưa có tài khoản?
+            <a asp-controller="Account" asp-action="Register">
+                Đăng ký ngay
+            </a>
+        </div>
+
+        <div class="register-back">
+            <a asp-controller="Home" asp-action="Index">
+                ← Quay lại trang chủ
+            </a>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,104 @@
+﻿@model QuanLyDatLichKhamBenh.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="register-heading">
+            <div class="register-icon">✚</div>
+
+            <h2>Tạo tài khoản</h2>
+
+            <p>Đăng ký tài khoản MEDICARE để chăm sóc sức khỏe dễ dàng hơn.</p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="register-form-group">
+                <label asp-for="FullName"></label>
+                <input asp-for="FullName"
+                       class="form-control"
+                       placeholder="Nhập họ và tên" />
+                <span asp-validation-for="FullName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="register-form-group">
+                <label asp-for="PhoneNumber"></label>
+                <input asp-for="PhoneNumber"
+                       class="form-control"
+                       placeholder="Nhập số điện thoại" />
+                <span asp-validation-for="PhoneNumber"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="register-form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="example@gmail.com" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="register-form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password"
+                       class="form-control"
+                       placeholder="Tối thiểu 6 ký tự" />
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="register-form-group">
+                <label asp-for="ConfirmPassword"></label>
+                <input asp-for="ConfirmPassword"
+                       class="form-control"
+                       placeholder="Nhập lại mật khẩu" />
+                <span asp-validation-for="ConfirmPassword"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="register-submit">
+                TẠO TÀI KHOẢN
+            </button>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-info mt-3">
+                    @ViewBag.Message
+                </div>
+            }
+
+        </form>
+
+        <div class="register-login">
+            Đã có tài khoản?
+            <a asp-controller="Account" asp-action="Login">
+                Đăng nhập ngay
+            </a>
+        </div>
+
+        <div class="register-back">
+            <a asp-controller="Home" asp-action="Index">
+                ← Quay lại trang chủ
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

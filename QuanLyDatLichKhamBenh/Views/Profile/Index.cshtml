@@ -1,0 +1,60 @@
+﻿@model QuanLyDatLichKhamBenh.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-4 text-center">Hồ sơ cá nhân</h3>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-controller="Profile" asp-action="Index" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" readonly />
+                            <div class="form-text">Email không thể thay đổi.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Lưu thay đổi
+                        </button>
+                        <button type="submit" class="btn btn-primary w-100">
+                            Lưu thay đổi
+                        </button>
+                        <div class="text-center mt-3">
+                            <a asp-controller="Profile" asp-action="ChangePassword">
+                                Đổi mật khẩu
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
