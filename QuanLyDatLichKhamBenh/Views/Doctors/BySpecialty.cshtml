@@ -1,0 +1,272 @@
+﻿@model IEnumerable<QuanLyDatLichKhamBenh.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Bác sĩ chuyên khoa";
+    var specialty = ViewBag.Specialty as string;
+    var doctorList = Model?.ToList() ?? new List<QuanLyDatLichKhamBenh.Models.Doctor>();
+}
+
+<style>
+    .specialist-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 65px 20px;
+        color: #173B5A;
+    }
+
+    .specialist-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .specialist-label {
+        display: inline-block;
+        color: #087FC5;
+        background: #F1F9FF;
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .specialist-heading h1 {
+        color: #087FC5;
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+        .specialist-heading h1 span {
+            color: #1689D5;
+        }
+
+    .specialist-heading p {
+        color: #173B5A;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .specialist-count {
+        display: inline-block;
+        background: #F1F9FF;
+        color: #173B5A;
+        padding: 10px 20px;
+        border-radius: 30px;
+        margin-top: 15px;
+        font-weight: 600;
+        border: 1px solid #DCEFFA;
+    }
+
+        .specialist-count strong {
+            color: #087FC5;
+        }
+
+    .specialist-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+
+    .specialist-card {
+        background: #FFFFFF;
+        border: 1px solid #DCEFFA;
+        border-radius: 20px;
+        overflow: hidden;
+        text-align: center;
+        padding-bottom: 25px;
+        box-shadow: 0 5px 20px rgba(8, 127, 197, 0.07);
+        transition: all 0.3s ease;
+    }
+
+        .specialist-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(8, 127, 197, 0.14);
+            border-color: #1689D5;
+        }
+
+    .specialist-avatar {
+        height: 210px;
+        background: #F1F9FF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-bottom: 3px solid #087FC5;
+    }
+
+        .specialist-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .specialist-info {
+        padding: 22px 20px 0;
+    }
+
+        .specialist-info h3 {
+            color: #173B5A;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+    .specialist-tag {
+        display: inline-block;
+        background: #F1F9FF;
+        color: #087FC5;
+        padding: 7px 16px;
+        border-radius: 25px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        border: 1px solid #DCEFFA;
+    }
+
+    .specialist-description {
+        color: #173B5A;
+        font-size: 14px;
+        line-height: 1.7;
+        min-height: 48px;
+    }
+
+    .specialist-phone {
+        color: #173B5A;
+        font-size: 14px;
+        margin: 15px 0 20px;
+    }
+
+    .specialist-booking {
+        display: inline-block;
+        background: #087FC5;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 9px;
+        font-weight: 700;
+        transition: all 0.25s ease;
+    }
+
+        .specialist-booking:hover {
+            background: #1689D5;
+            color: #FFFFFF;
+            transform: scale(1.04);
+        }
+
+    .specialist-empty {
+        text-align: center;
+        color: #173B5A;
+        background: #F1F9FF;
+        padding: 40px 20px;
+        border-radius: 15px;
+    }
+
+    .specialist-back {
+        display: inline-block;
+        margin-top: 40px;
+        color: #087FC5;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+        .specialist-back:hover {
+            color: #1689D5;
+        }
+
+    @@media (max-width: 850px) {
+        .specialist-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 550px) {
+        .specialist-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .specialist-heading h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<div class="specialist-page">
+
+    <div class="specialist-heading">
+
+        <span class="specialist-label">
+            MEDICARE - ĐỘI NGŨ Y TẾ
+        </span>
+
+        <h1>
+            ĐỘI NGŨ <span>BÁC SĨ</span>
+        </h1>
+
+        <p>
+            Đội ngũ bác sĩ tận tâm, chuyên nghiệp,
+            luôn đồng hành cùng sức khỏe của bạn.
+        </p>
+
+        <div class="specialist-count">
+            Chuyên khoa: <strong>@specialty</strong>
+            - <strong>@doctorList.Count</strong> bác sĩ
+        </div>
+
+    </div>
+
+    @if (doctorList.Any())
+    {
+        <div class="specialist-grid">
+
+            @foreach (var doctor in doctorList)
+            {
+                <div class="specialist-card">
+
+                    <div class="specialist-avatar">
+                        <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString(doctor.FullName)&background=F1F9FF&color=087FC5&size=300&bold=true"
+                             alt="Bác sĩ @doctor.FullName" />
+                    </div>
+
+                    <div class="specialist-info">
+
+                        <h3>@doctor.FullName</h3>
+
+                        <span class="specialist-tag">
+                            @doctor.Specialty
+                        </span>
+
+                        <p class="specialist-description">
+                            @doctor.Description
+                        </p>
+
+                        <p class="specialist-phone">
+                            ☎ @doctor.Phone
+                        </p>
+
+                        <a class="specialist-booking"
+                           href="@Url.Action("Create", "Appointments", new { doctorId = doctor.Id })">
+                            ĐẶT LỊCH KHÁM
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="specialist-empty">
+            Hiện chưa có bác sĩ thuộc chuyên khoa này.
+        </div>
+    }
+
+    <a href="/" class="specialist-back">
+        ← Quay lại trang chủ
+    </a>
+
+</div>

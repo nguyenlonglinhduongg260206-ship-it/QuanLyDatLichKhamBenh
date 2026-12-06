@@ -1,0 +1,123 @@
+
+.doctor-page {
+    padding: 40px 20px;
+    text-align: center;
+    background: #f5f8fc;
+    min-height: 100vh;
+}
+
+.doctor-page h1 {
+    color: #168b70;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.doctor-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.doctor-card {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.doctor-icon {
+    font-size: 55px;
+}
+
+.doctor-card h3 {
+    color: #168b70;
+}
+
+.specialty {
+    color: #e68b28;
+    font-weight: bold;
+}
+
+.booking-btn {
+    display: inline-block;
+    background: #168b70;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+/* Giao diện đặt lịch khám */
+.booking-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-header h1 {
+    color: #168b70;
+    font-size: 30px;
+}
+
+.booking-header p {
+    color: #777;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.booking-submit {
+    width: 100%;
+    padding: 14px;
+    background: #168b70;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.booking-submit:hover {
+    background: #106c57;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #168b70;
+    text-decoration: none;
+}

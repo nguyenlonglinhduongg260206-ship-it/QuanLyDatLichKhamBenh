@@ -1,0 +1,234 @@
+﻿@{
+    ViewData["Title"] = "Dịch vụ";
+}
+
+<style>
+    .services-page {
+        background: #F1F9FF;
+        padding-bottom: 60px;
+        color: #173B5A;
+    }
+
+    .services-banner {
+        background: linear-gradient(120deg, #087FC5, #1689D5);
+        color: #FFFFFF;
+        text-align: center;
+        padding: 65px 20px;
+    }
+
+        .services-banner h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .services-banner p {
+            font-size: 17px;
+            margin: 0;
+        }
+
+    .services-content {
+        max-width: 1200px;
+        margin: 45px auto 0;
+        padding: 0 20px;
+    }
+
+    .services-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .services-heading h2 {
+            color: #087FC5;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .services-heading p {
+            color: #173B5A;
+            font-size: 16px;
+        }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+
+    .service-card {
+        background: #FFFFFF;
+        border-radius: 16px;
+        padding: 30px 22px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(8, 127, 197, 0.08);
+        border: 1px solid #DCEFFA;
+        transition: 0.25s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(8, 127, 197, 0.15);
+        }
+
+    .service-icon {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: #F1F9FF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+        color: #087FC5;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .service-card p {
+        color: #173B5A;
+        font-size: 15px;
+        line-height: 1.7;
+        min-height: 78px;
+        margin-bottom: 22px;
+    }
+
+    .service-btn {
+        display: inline-block;
+        margin-top: auto;
+        padding: 11px 22px;
+        background: #087FC5;
+        color: #FFFFFF;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .service-btn:hover {
+            background: #1689D5;
+            color: #FFFFFF;
+        }
+
+    .services-note {
+        background: #FFFFFF;
+        border: 1px solid #DCEFFA;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 40px;
+        text-align: center;
+        line-height: 1.8;
+    }
+
+    @@media (max-width: 900px) {
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 550px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .services-banner h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+
+<div class="services-page">
+
+    <section class="services-banner">
+        <h1>DỊCH VỤ Y TẾ</h1>
+        <p>Chăm sóc sức khỏe toàn diện – Đặt lịch khám nhanh chóng và thuận tiện</p>
+    </section>
+
+    <div class="services-content">
+
+        <div class="services-heading">
+            <h2>CÁC CHUYÊN KHOA CỦA CHÚNG TÔI</h2>
+            <p>Lựa chọn chuyên khoa phù hợp với nhu cầu khám chữa bệnh của bạn</p>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- NỘI KHOA -->
+            <div class="service-card">
+                <div class="service-icon">🩺</div>
+                <h3>Nội khoa</h3>
+                <p>Khám, tư vấn và theo dõi các vấn đề sức khỏe nội khoa thường gặp.</p>
+
+                <a class="service-btn"
+                   asp-controller="Doctors"
+                   asp-action="BySpecialty"
+                   asp-route-specialty="Nội khoa">
+                    Đặt lịch khám
+                </a>
+            </div>
+
+            <!-- TIM MẠCH -->
+            <div class="service-card">
+                <div class="service-icon">❤️</div>
+                <h3>Tim mạch</h3>
+                <p>Tư vấn và thăm khám các vấn đề liên quan đến sức khỏe tim mạch.</p>
+
+                <a class="service-btn"
+                   asp-controller="Doctors"
+                   asp-action="BySpecialty"
+                   asp-route-specialty="Tim mạch">
+                    Đặt lịch khám
+                </a>
+            </div>
+
+            <!-- NHA KHOA -->
+            <div class="service-card">
+                <div class="service-icon">🦷</div>
+                <h3>Nha khoa</h3>
+                <p>Tư vấn, kiểm tra và chăm sóc sức khỏe răng miệng.</p>
+
+                <a class="service-btn"
+                   asp-controller="Doctors"
+                   asp-action="BySpecialty"
+                   asp-route-specialty="Nha khoa">
+                    Đặt lịch khám
+                </a>
+            </div>
+
+            <!-- XÉT NGHIỆM -->
+            <div class="service-card">
+                <div class="service-icon">🔬</div>
+                <h3>Xét nghiệm</h3>
+                <p>Hỗ trợ đăng ký và tư vấn các dịch vụ xét nghiệm sức khỏe.</p>
+
+                <a class="service-btn"
+                   asp-controller="Doctors"
+                   asp-action="BySpecialty"
+                   asp-route-specialty="Xét nghiệm">
+                    Đặt lịch khám
+                </a>
+            </div>
+
+        </div>
+
+        <div class="services-note">
+            <h3 style="color:#087FC5; font-weight:700;">
+                MEDICARE – Đồng hành cùng sức khỏe của bạn
+            </h3>
+
+            <p style="margin:0;">
+                Hãy lựa chọn chuyên khoa phù hợp và đặt lịch trước để thuận tiện
+                cho việc sắp xếp thời gian thăm khám.
+            </p>
+        </div>
+
+    </div>
+</div>
