@@ -1,0 +1,151 @@
+@model IEnumerable<QuanLyDatLichKhamBenh.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Danh sách bác sĩ";
+}
+
+<style>
+    .doctor-page {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+        color: #173B5A;
+    }
+
+        .doctor-page h1 {
+            text-align: center;
+            color: #087FC5;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .doctor-page .subtitle {
+            text-align: center;
+            color: #1689D5;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+    .doctor-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .doctor-card {
+        background: #FFFFFF;
+        border: 1px solid #DCEFFA;
+        border-radius: 16px;
+        padding: 28px 22px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(8, 127, 197, 0.07);
+        transition: 0.25s;
+    }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(8, 127, 197, 0.13);
+            border-color: #1689D5;
+        }
+
+    .doctor-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 18px;
+        background: #F1F9FF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 43px;
+    }
+
+    .doctor-card h3 {
+        color: #173B5A;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .doctor-card .specialty {
+        display: inline-block;
+        background: #F1F9FF;
+        color: #087FC5;
+        border: 1px solid #B9DFF5;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .doctor-card p {
+        color: #173B5A;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .doctor-card .booking-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 11px 22px;
+        background: #087FC5;
+        color: #FFFFFF;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .doctor-card .booking-btn:hover {
+            background: #1689D5;
+            color: #FFFFFF;
+        }
+
+    @@media (max-width: 850px) {
+        .doctor-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 550px) {
+        .doctor-list {
+            grid-template-columns: 1fr;
+        }
+
+        .doctor-page h1 {
+            font-size: 27px;
+        }
+    }
+</style>
+
+<div class="doctor-page">
+    <h1>ĐỘI NGŨ BÁC SĨ</h1>
+
+    <p class="subtitle">
+        Chăm sóc sức khỏe của bạn là sứ mệnh của chúng tôi
+    </p>
+
+    <div class="doctor-list">
+        @foreach (var doctor in Model)
+        {
+            <div class="doctor-card">
+                <div class="doctor-icon">👨‍⚕️</div>
+
+                <h3>@doctor.FullName</h3>
+
+                <p class="specialty">@doctor.Specialty</p>
+
+                <p>@doctor.Description</p>
+
+                <p>Điện thoại: @doctor.Phone</p>
+
+                <a class="booking-btn"
+                   href="@Url.Action("Create", "Appointments", new { doctorId = doctor.Id })">
+                    Đặt lịch khám
+                </a>
+            </div>
+        }
+    </div>
+</div>

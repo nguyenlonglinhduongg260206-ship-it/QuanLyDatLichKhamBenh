@@ -1,0 +1,344 @@
+﻿@{
+    ViewData["Title"] = "Giới thiệu";
+}
+
+<style>
+    .about-page {
+        color: #173B5A;
+        background: #FFFFFF;
+    }
+
+    .about-hero {
+        background: linear-gradient(135deg, #087FC5, #1689D5);
+        color: #FFFFFF;
+        text-align: center;
+        padding: 85px 20px;
+    }
+
+        .about-hero span {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .about-hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+    .about-container {
+        max-width: 1150px;
+        margin: auto;
+        padding: 65px 20px;
+    }
+
+    .about-intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+        align-items: center;
+    }
+
+    .about-image {
+        min-height: 300px;
+        background: #F1F9FF;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+        border: 1px solid #DCEFFA;
+    }
+
+    .about-content h2 {
+        color: #087FC5;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .about-content p {
+        color: #173B5A;
+        font-size: 16px;
+        line-height: 1.9;
+        margin-bottom: 15px;
+    }
+
+    .about-section-title {
+        text-align: center;
+        color: #087FC5;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .about-section-subtitle {
+        text-align: center;
+        color: #173B5A;
+        margin-bottom: 40px;
+        line-height: 1.7;
+    }
+
+    .about-values {
+        background: #F1F9FF;
+    }
+
+    .about-value-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .about-value-card {
+        background: #FFFFFF;
+        padding: 30px 22px;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #DCEFFA;
+        box-shadow: 0 5px 18px rgba(8,127,197,0.06);
+    }
+
+    .about-value-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 18px;
+        background: #F1F9FF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+    }
+
+    .about-value-card h3 {
+        color: #087FC5;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .about-value-card p {
+        color: #173B5A;
+        line-height: 1.7;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .about-mission {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .about-mission-card {
+        background: #F1F9FF;
+        padding: 30px;
+        border-radius: 16px;
+        border-left: 5px solid #087FC5;
+    }
+
+        .about-mission-card h3 {
+            color: #087FC5;
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .about-mission-card p {
+            color: #173B5A;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+    .about-cta {
+        background: linear-gradient(135deg, #087FC5, #1689D5);
+        color: #FFFFFF;
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+        .about-cta h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .about-cta p {
+            margin-bottom: 25px;
+        }
+
+        .about-cta a {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #087FC5;
+            padding: 13px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+            .about-cta a:hover {
+                background: #F1F9FF;
+                color: #1689D5;
+            }
+
+    @@media (max-width: 768px) {
+        .about-intro,
+        .about-mission {
+            grid-template-columns: 1fr;
+        }
+
+        .about-value-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .about-hero h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<div class="about-page">
+
+    <section class="about-hero">
+        <span>CHÀO MỪNG ĐẾN VỚI MEDICARE</span>
+
+        <h1>GIỚI THIỆU VỀ CHÚNG TÔI</h1>
+
+        <p>
+            MEDICARE hướng đến việc mang lại dịch vụ chăm sóc sức khỏe
+            chất lượng, tận tâm và thuận tiện cho mọi người.
+        </p>
+    </section>
+
+    <section class="about-container">
+        <div class="about-intro">
+
+            <div class="about-image">
+                🏥
+            </div>
+
+            <div class="about-content">
+                <h2>MEDICARE - Đồng hành cùng sức khỏe của bạn</h2>
+
+                <p>
+                    MEDICARE là hệ thống đặt lịch khám bệnh trực tuyến,
+                    được xây dựng nhằm giúp người dùng dễ dàng tìm kiếm
+                    thông tin bác sĩ và đăng ký lịch khám.
+                </p>
+
+                <p>
+                    Với giao diện thân thiện và các chức năng thuận tiện,
+                    người dùng có thể lựa chọn chuyên khoa, tìm hiểu thông
+                    tin bác sĩ và theo dõi lịch hẹn của mình.
+                </p>
+
+                <p>
+                    Chúng tôi mong muốn góp phần nâng cao trải nghiệm
+                    chăm sóc sức khỏe thông qua công nghệ.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-values">
+        <div class="about-container">
+
+            <h2 class="about-section-title">GIÁ TRỊ CỐT LÕI</h2>
+
+            <p class="about-section-subtitle">
+                Những giá trị định hướng hoạt động và phát triển của MEDICARE.
+            </p>
+
+            <div class="about-value-grid">
+
+                <div class="about-value-card">
+                    <div class="about-value-icon">❤️</div>
+                    <h3>Tận tâm</h3>
+                    <p>
+                        Luôn quan tâm đến nhu cầu và trải nghiệm
+                        chăm sóc sức khỏe của người dùng.
+                    </p>
+                </div>
+
+                <div class="about-value-card">
+                    <div class="about-value-icon">⭐</div>
+                    <h3>Chất lượng</h3>
+                    <p>
+                        Hướng đến việc cung cấp thông tin rõ ràng,
+                        thuận tiện và dễ sử dụng.
+                    </p>
+                </div>
+
+                <div class="about-value-card">
+                    <div class="about-value-icon">🤝</div>
+                    <h3>Tin cậy</h3>
+                    <p>
+                        Xây dựng trải nghiệm đặt lịch minh bạch,
+                        giúp người dùng dễ dàng theo dõi lịch hẹn.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="about-container">
+
+        <h2 class="about-section-title">SỨ MỆNH VÀ TẦM NHÌN</h2>
+
+        <p class="about-section-subtitle">
+            Định hướng phát triển của hệ thống MEDICARE.
+        </p>
+
+        <div class="about-mission">
+
+            <div class="about-mission-card">
+                <h3>🎯 Sứ mệnh</h3>
+                <p>
+                    Mang đến giải pháp đặt lịch khám trực tuyến
+                    đơn giản, giúp người dùng tiết kiệm thời gian
+                    và tiếp cận thông tin dịch vụ y tế thuận tiện hơn.
+                </p>
+            </div>
+
+            <div class="about-mission-card">
+                <h3>🌟 Tầm nhìn</h3>
+                <p>
+                    Phát triển MEDICARE trở thành một nền tảng
+                    hỗ trợ đặt lịch khám thân thiện, hiện đại,
+                    đáp ứng tốt hơn nhu cầu chăm sóc sức khỏe.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about-cta">
+        <h2>Chăm sóc sức khỏe bắt đầu từ hôm nay</h2>
+
+        <p>
+            Hãy lựa chọn bác sĩ và đặt lịch khám phù hợp với bạn.
+        </p>
+
+        <a asp-controller="Doctors" asp-action="Index">
+            ĐẶT LỊCH KHÁM NGAY
+        </a>
+    </section>
+
+</div>
