@@ -33,10 +33,7 @@
 
 Yêu cầu: **Node.js >= 22.5 / 24** (đã tích hợp `node:sqlite`).
 
-```bash
-cd /Users/vantuan/.gemini/antigravity/scratch/he-thong-quan-ly-benh-nhan
-npm start
-```
+
 
 Mở trình duyệt tại: `http://127.0.0.1:3000` (có thể đổi cổng qua biến môi trường `PORT=8080 npm start`).
 
