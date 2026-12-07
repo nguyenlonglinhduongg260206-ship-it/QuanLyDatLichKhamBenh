@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare VN — Hệ thống Quản lý Bệnh nhân &amp; Hồ sơ Khám bệnh</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 4v16M4 12h16" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>MediCare VN</h1>
+          <p>Hệ thống Quản lý Bệnh nhân &amp; Hồ sơ Khám bệnh</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-username">Tên đăng nhập</label>
+          <input id="login-username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập..." required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Mật khẩu</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." required />
+        </div>
+        <div id="login-error" class="alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+          Đăng nhập hệ thống
+        </button>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-title">Tài khoản dùng thử nhanh:</div>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip" data-user="admin" data-pass="admin123">
+            <strong>Admin</strong> <span>admin / admin123</span>
+          </button>
+          <button type="button" class="demo-chip" data-user="bs.hung" data-pass="doctor123">
+            <strong>Bác sĩ</strong> <span>bs.hung / doctor123</span>
+          </button>
+          <button type="button" class="demo-chip" data-user="letan" data-pass="staff123">
+            <strong>Lễ tân</strong> <span>letan / staff123</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 4v16M4 12h16" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-brand-name">MediCare VN</div>
+          <div class="sidebar-brand-sub">Phòng khám Đa khoa</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-item active" data-route="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Tổng quan</span>
+        </button>
+        <button type="button" class="nav-item" data-route="patients">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Quản lý Bệnh nhân</span>
+        </button>
+        <button type="button" class="nav-item" data-route="records">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>Hồ sơ Khám bệnh</span>
+        </button>
+        <button type="button" class="nav-item hidden" id="nav-admin" data-route="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Quản trị (Admin)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div class="user-meta">
+            <div class="user-name" id="user-fullname">—</div>
+            <div class="user-role" id="user-role-badge">—</div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-change-password">Đổi mật khẩu</button>
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="btn-logout">Đăng xuất</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-icon mobile-menu-btn" id="btn-mobile-menu" aria-label="Mở menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h2 id="page-title">Tổng quan</h2>
+            <p id="page-subtitle" class="page-subtitle">Theo dõi hoạt động khám chữa bệnh theo thời gian thực</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline" id="btn-quick-patient">+ Tiếp nhận bệnh nhân</button>
+          <button type="button" class="btn btn-primary" id="btn-quick-record">+ Tạo hồ sơ khám</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="route-view">
+          <div class="kpi-grid" id="dashboard-kpis"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Lượt khám 7 ngày gần đây</h3>
+                <span class="badge badge-info">Thống kê hàng ngày</span>
+              </div>
+              <div class="card-body">
+                <div id="visit-trend-chart" class="chart-box"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Phân bổ theo trạng thái &amp; chuyên khoa</h3>
+              </div>
+              <div class="card-body" id="status-breakdown-box"></div>
+            </div>
+          </div>
+
+          <div class="card mt-20">
+            <div class="card-header">
+              <h3>Hồ sơ khám bệnh gần nhất</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-goto-records">Xem tất cả →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã hồ sơ</th>
+                    <th>Bệnh nhân</th>
+                    <th>Ngày khám</th>
+                    <th>Bác sĩ phụ trách</th>
+                    <th>Chẩn đoán / Lý do khám</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-recent-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PATIENTS VIEW -->
+        <section id="view-patients" class="route-view hidden">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input type="search" id="patient-search" class="input-search" placeholder="Tìm theo tên, mã BN, SĐT, CCCD, BHYT..." />
+                <select id="patient-gender-filter" class="input-select">
+                  <option value="all">Tất cả giới tính</option>
+                  <option value="Nam">Nam</option>
+                  <option value="Nữ">Nữ</option>
+                  <option value="Khác">Khác</option>
+                </select>
+                <select id="patient-status-filter" class="input-select">
+                  <option value="active">Đang theo dõi</option>
+                  <option value="archived">Đã lưu trữ</option>
+                  <option value="all">Tất cả</option>
+                </select>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-outline" id="btn-export-patients">Xuất CSV</button>
+                <button type="button" class="btn btn-primary" id="btn-add-patient">+ Thêm bệnh nhân</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã BN</th>
+                    <th>Họ và tên</th>
+                    <th>Ngày sinh / Tuổi</th>
+                    <th>Giới tính</th>
+                    <th>Điện thoại</th>
+                    <th>Nhóm máu / Dị ứng</th>
+                    <th>Số lần khám</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="patients-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="patients-pagination"></div>
+          </div>
+        </section>
+
+        <!-- MEDICAL RECORDS VIEW -->
+        <section id="view-records" class="route-view hidden">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input type="search" id="record-search" class="input-search" placeholder="Tìm mã hồ sơ, tên bệnh nhân, chẩn đoán..." />
+                <select id="record-status-filter" class="input-select">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="cho_kham">Chờ khám</option>
+                  <option value="dang_kham">Đang khám</option>
+                  <option value="hoan_thanh">Hoàn thành</option>
+                  <option value="tai_kham">Hẹn tái khám</option>
+                </select>
+                <select id="record-doctor-filter" class="input-select">
+                  <option value="all">Tất cả bác sĩ</option>
+                </select>
+                <input type="date" id="record-date-from" class="input-date" title="Từ ngày" />
+                <input type="date" id="record-date-to" class="input-date" title="Đến ngày" />
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-outline" id="btn-export-records">Xuất CSV</button>
+                <button type="button" class="btn btn-primary" id="btn-add-record">+ Tạo hồ sơ khám</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã hồ sơ</th>
+                    <th>Bệnh nhân</th>
+                    <th>Ngày khám &amp; Khoa</th>
+                    <th>Bác sĩ</th>
+                    <th>Lý do &amp; Chẩn đoán</th>
+                    <th>Phí khám</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="records-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="records-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ADMIN VIEW -->
+        <section id="view-admin" class="route-view hidden">
+          <div class="subtabs">
+            <button type="button" class="subtab active" data-admintab="users">Quản lý Tài khoản &amp; Phân quyền</button>
+            <button type="button" class="subtab" data-admintab="audit">Nhật ký Hoạt động Hệ thống</button>
+          </div>
+
+          <div id="admin-tab-users" class="card">
+            <div class="toolbar">
+              <div class="toolbar-info">
+                <strong>Danh sách nhân sự &amp; tài khoản truy cập</strong>
+                <span class="text-muted">Phân quyền Admin, Bác sĩ, Lễ tân và kiểm soát trạng thái hoạt động</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-add-user">+ Thêm tài khoản</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tên đăng nhập</th>
+                    <th>Họ và tên</th>
+                    <th>Vai trò</th>
+                    <th>Chuyên khoa / Bộ phận</th>
+                    <th>Liên hệ</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="admin-tab-audit" class="card hidden">
+            <div class="toolbar">
+              <div class="toolbar-info">
+                <strong>Nhật ký thao tác (Audit Logs)</strong>
+                <span class="text-muted">Ghi nhận các thao tác tạo, sửa, xóa bệnh nhân, hồ sơ và đăng nhập</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-audit">Làm mới</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Người thực hiện</th>
+                    <th>Hành động</th>
+                    <th>Đối tượng</th>
+                    <th>Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: PATIENT FORM -->
+  <div id="modal-patient" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-patient-title">Thêm bệnh nhân mới</h3>
+        <button type="button" class="btn-icon modal-close" data-close="modal-patient">&times;</button>
+      </div>
+      <form id="form-patient" class="modal-body">
+        <input type="hidden" id="pt-id" />
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="pt-full-name">Họ và tên <span class="req">*</span></label>
+            <input id="pt-full-name" type="text" required placeholder="Nguyễn Văn A" />
+          </div>
+          <div class="form-group">
+            <label for="pt-dob">Ngày sinh <span class="req">*</span></label>
+            <input id="pt-dob" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="pt-gender">Giới tính <span class="req">*</span></label>
+            <select id="pt-gender" required>
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pt-phone">Số điện thoại <span class="req">*</span></label>
+            <input id="pt-phone" type="text" required placeholder="09xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="pt-cccd">CCCD / CMND</label>
+            <input id="pt-cccd" type="text" placeholder="12 số CCCD" />
+          </div>
+          <div class="form-group">
+            <label for="pt-bhyt">Số thẻ BHYT</label>
+            <input id="pt-bhyt" type="text" placeholder="VD: HS479..." />
+          </div>
+          <div class="form-group">
+            <label for="pt-blood-type">Nhóm máu</label>
+            <select id="pt-blood-type">
+              <option value="Chưa rõ">Chưa rõ</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="pt-address">Địa chỉ</label>
+            <input id="pt-address" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" />
+          </div>
+          <div class="form-group">
+            <label for="pt-allergies">Tiền sử dị ứng</label>
+            <input id="pt-allergies" type="text" placeholder="Thuốc, thực phẩm... (hoặc Không)" />
+          </div>
+          <div class="form-group">
+            <label for="pt-chronic">Bệnh lý nền / Mạn tính</label>
+            <input id="pt-chronic" type="text" placeholder="Tăng huyết áp, Đái tháo đường..." />
+          </div>
+          <div class="form-group">
+            <label for="pt-emergency">Liên hệ khẩn cấp</label>
+            <input id="pt-emergency" type="text" placeholder="Họ tên (quan hệ) - SĐT" />
+          </div>
+          <div class="form-group span-2">
+            <label for="pt-notes">Ghi chú thêm</label>
+            <input id="pt-notes" type="text" placeholder="Lưu ý đặc biệt khi tiếp đón hoặc điều trị" />
+          </div>
+          <div class="form-group" id="pt-status-wrap">
+            <label for="pt-status">Trạng thái hồ sơ</label>
+            <select id="pt-status">
+              <option value="active">Đang theo dõi</option>
+              <option value="archived">Lưu trữ</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close" data-close="modal-patient">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thông tin bệnh nhân</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PATIENT PROFILE & VISIT TIMELINE -->
+  <div id="modal-patient-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h3 id="pt-detail-title">Hồ sơ Bệnh nhân</h3>
+        <button type="button" class="btn-icon modal-close" data-close="modal-patient-detail">&times;</button>
+      </div>
+      <div class="modal-body" id="pt-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MEDICAL RECORD FORM -->
+  <div id="modal-record" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h3 id="modal-record-title">Tạo Hồ sơ Khám bệnh</h3>
+        <button type="button" class="btn-icon modal-close" data-close="modal-record">&times;</button>
+      </div>
+      <form id="form-record" class="modal-body">
+        <input type="hidden" id="rc-id" />
+
+        <div class="form-section-title">1. Thông tin tiếp nhận &amp; Phân công</div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="rc-patient-id">Bệnh nhân <span class="req">*</span></label>
+            <select id="rc-patient-id" required></select>
+          </div>
+          <div class="form-group">
+            <label for="rc-doctor-id">Bác sĩ phụ trách</label>
+            <select id="rc-doctor-id"></select>
+          </div>
+          <div class="form-group">
+            <label for="rc-visit-date">Ngày giờ khám <span class="req">*</span></label>
+            <input id="rc-visit-date" type="datetime-local" required />
+          </div>
+          <div class="form-group">
+            <label for="rc-department">Chuyên khoa</label>
+            <select id="rc-department">
+              <option value="Nội tổng quát">Nội tổng quát</option>
+              <option value="Tim mạch - Nội tiết">Tim mạch - Nội tiết</option>
+              <option value="Tai Mũi Họng">Tai Mũi Họng</option>
+              <option value="Nhi khoa">Nhi khoa</option>
+              <option value="Da liễu">Da liễu</option>
+              <option value="Cơ Xương Khớp">Cơ Xương Khớp</option>
+              <option value="Sản Phụ khoa">Sản Phụ khoa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rc-status">Trạng thái khám</label>
+            <select id="rc-status">
+              <option value="cho_kham">Chờ khám</option>
+              <option value="dang_kham">Đang khám</option>
+              <option value="hoan_thanh">Hoàn thành</option>
+              <option value="tai_kham">Hẹn tái khám</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rc-follow-up">Ngày hẹn tái khám</label>
+            <input id="rc-follow-up" type="date" />
+          </div>
+        </div>
+
+        <div class="form-section-title">2. Chỉ số sinh hiệu (Vital Signs)</div>
+        <div class="vitals-grid">
+          <div class="form-group">
+            <label for="vt-bp">Huyết áp (mmHg)</label>
+            <input id="vt-bp" type="text" placeholder="120/80" />
+          </div>
+          <div class="form-group">
+            <label for="vt-hr">Mạch (lần/phút)</label>
+            <input id="vt-hr" type="number" min="20" max="250" placeholder="75" />
+          </div>
+          <div class="form-group">
+            <label for="vt-temp">Nhiệt độ (°C)</label>
+            <input id="vt-temp" type="number" step="0.1" min="33" max="43" placeholder="36.6" />
+          </div>
+          <div class="form-group">
+            <label for="vt-spo2">SpO2 (%)</label>
+            <input id="vt-spo2" type="number" min="50" max="100" placeholder="98" />
+          </div>
+          <div class="form-group">
+            <label for="vt-weight">Cân nặng (kg)</label>
+            <input id="vt-weight" type="number" step="0.1" min="1" max="300" placeholder="60" />
+          </div>
+          <div class="form-group">
+            <label for="vt-height">Chiều cao (cm)</label>
+            <input id="vt-height" type="number" step="0.1" min="30" max="250" placeholder="165" />
+          </div>
+          <div class="form-group">
+            <label>BMI (tự tính)</label>
+            <div id="vt-bmi-preview" class="bmi-box">—</div>
+          </div>
+        </div>
+
+        <div class="form-section-title">3. Khám lâm sàng &amp; Chẩn đoán</div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rc-complaint">Lý do khám / Triệu chứng chính <span class="req">*</span></label>
+            <textarea id="rc-complaint" rows="2" required placeholder="Mô tả triệu chứng bệnh nhân..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="rc-clinical">Khám lâm sàng</label>
+            <textarea id="rc-clinical" rows="2" placeholder="Tổng trạng, tim, phổi, bụng, cơ quan liên quan..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="rc-diagnosis">Chẩn đoán xác định</label>
+            <input id="rc-diagnosis" type="text" placeholder="VD: Viêm họng cấp, Tăng huyết áp..." />
+          </div>
+          <div class="form-group">
+            <label for="rc-icd">Mã ICD-10</label>
+            <input id="rc-icd" type="text" placeholder="VD: J02.9, I10..." />
+          </div>
+          <div class="form-group">
+            <label for="rc-lab">Kết quả cận lâm sàng / Xét nghiệm</label>
+            <textarea id="rc-lab" rows="2" placeholder="Công thức máu, X-quang, siêu âm, ECG..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="rc-treatment">Hướng điều trị &amp; Lời dặn</label>
+            <textarea id="rc-treatment" rows="2" placeholder="Chế độ ăn uống, sinh hoạt, dấu hiệu cần tái khám ngay..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-section-title rx-header">
+          <span>4. Đơn thuốc (Prescription)</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-add-rx-row">+ Thêm thuốc</button>
+        </div>
+        <div class="table-wrap">
+          <table class="rx-table">
+            <thead>
+              <tr>
+                <th>Tên thuốc &amp; Hàm lượng</th>
+                <th>Liều dùng</th>
+                <th>Cách dùng / Tần suất</th>
+                <th>Số ngày</th>
+                <th>SL</th>
+                <th>Ghi chú</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rx-rows-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="form-section-title">5. Viện phí &amp; Thanh toán</div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rc-fee">Chi phí khám &amp; dịch vụ (VNĐ)</label>
+            <input id="rc-fee" type="number" min="0" step="1000" value="200000" />
+          </div>
+          <div class="form-group">
+            <label for="rc-payment-status">Trạng thái thanh toán</label>
+            <select id="rc-payment-status">
+              <option value="chua_thanh_toan">Chưa thanh toán</option>
+              <option value="da_thanh_toan">Đã thanh toán</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close" data-close="modal-record">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu hồ sơ khám bệnh</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW & PRINT MEDICAL RECORD -->
+  <div id="modal-record-view" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-xl">
+      <div class="modal-header no-print">
+        <h3>Chi tiết Hồ sơ Khám bệnh &amp; Đơn thuốc</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-print-record">In hồ sơ / Đơn thuốc</button>
+          <button type="button" class="btn-icon modal-close" data-close="modal-record-view">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="record-view-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN USER FORM -->
+  <div id="modal-user" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-user-title">Thêm tài khoản nhân sự</h3>
+        <button type="button" class="btn-icon modal-close" data-close="modal-user">&times;</button>
+      </div>
+      <form id="form-user" class="modal-body">
+        <input type="hidden" id="usr-id" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="usr-username">Tên đăng nhập <span class="req">*</span></label>
+            <input id="usr-username" type="text" required placeholder="vd: bs.nam" />
+          </div>
+          <div class="form-group">
+            <label for="usr-role">Vai trò <span class="req">*</span></label>
+            <select id="usr-role" required>
+              <option value="doctor">Bác sĩ (Doctor)</option>
+              <option value="receptionist">Lễ tân / Tiếp đón</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="usr-full-name">Họ và tên <span class="req">*</span></label>
+            <input id="usr-full-name" type="text" required placeholder="BS. Nguyễn Văn Nam" />
+          </div>
+          <div class="form-group">
+            <label for="usr-department">Chuyên khoa / Phòng ban</label>
+            <input id="usr-department" type="text" placeholder="Nội tổng quát..." />
+          </div>
+          <div class="form-group">
+            <label for="usr-phone">Số điện thoại</label>
+            <input id="usr-phone" type="text" placeholder="09xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="usr-email">Email</label>
+            <input id="usr-email" type="email" placeholder="ten@medicarevn.vn" />
+          </div>
+          <div class="form-group" id="usr-active-wrap">
+            <label for="usr-active">Trạng thái</label>
+            <select id="usr-active">
+              <option value="1">Đang hoạt động</option>
+              <option value="0">Tạm khóa</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label for="usr-password" id="usr-password-label">Mật khẩu <span class="req">*</span></label>
+            <input id="usr-password" type="password" placeholder="Tối thiểu 6 ký tự" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close" data-close="modal-user">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANGE PASSWORD -->
+  <div id="modal-password" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Đổi mật khẩu cá nhân</h3>
+        <button type="button" class="btn-icon modal-close" data-close="modal-password">&times;</button>
+      </div>
+      <form id="form-password" class="modal-body">
+        <div class="form-group">
+          <label for="pw-current">Mật khẩu hiện tại</label>
+          <input id="pw-current" type="password" required />
+        </div>
+        <div class="form-group">
+          <label for="pw-new">Mật khẩu mới (≥ 6 ký tự)</label>
+          <input id="pw-new" type="password" required minlength="6" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close" data-close="modal-password">Hủy</button>
+          <button type="submit" class="btn btn-primary">Cập nhật mật khẩu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

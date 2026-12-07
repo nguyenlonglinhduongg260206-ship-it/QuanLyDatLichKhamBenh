@@ -1,0 +1,12 @@
+{
+  "name": "he-thong-quan-ly-benh-nhan",
+  "version": "1.0.0",
+  "description": "Hệ thống web quản lý bệnh nhân, admin và hồ sơ khám bệnh",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": ["medical-records", "patient-management", "clinic", "admin"],
+  "license": "MIT"
+}
